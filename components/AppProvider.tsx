@@ -125,9 +125,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(async (provider: Provider) => {
     const supabase = getSupabaseClient();
     if (supabase) {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
       await supabase.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: `${window.location.origin}/profile` },
+        options: {
+          redirectTo: `${window.location.origin}${basePath}/profile/`,
+        },
       });
       return "oauth";
     }

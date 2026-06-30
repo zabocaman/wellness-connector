@@ -39,6 +39,28 @@ pnpm build
 pnpm start
 ```
 
+Because this project uses `output: "export"`, `pnpm build` writes the static
+site to `out/`. Preview that folder with any static file server.
+
+## Deploy to GitHub Pages
+
+The included workflow at `.github/workflows/deploy-pages.yml` builds and
+deploys the app whenever `main` changes.
+
+1. Open the repository's **Settings → Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. Merge or push the workflow to `main`.
+4. Watch the **Deploy Next.js to GitHub Pages** workflow under **Actions**.
+
+For this repository, the deployed site is:
+
+```text
+https://zabocaman.github.io/wellness-connector/
+```
+
+The build automatically uses `/wellness-connector` as its asset and route base
+path on GitHub Actions while keeping local development at `/`.
+
 ## Configure Supabase and OAuth
 
 1. Create a Supabase project.
@@ -56,6 +78,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 ```text
 http://localhost:3000/profile
+https://zabocaman.github.io/wellness-connector/profile/
 https://your-production-domain.com/profile
 ```
 
